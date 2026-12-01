@@ -21,7 +21,7 @@ export function Button({ variant = "primary", size = "md", loading, className, c
         "inline-flex items-center justify-center gap-1.5 rounded-lg font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50",
         size === "sm" ? "px-2.5 py-1 text-xs" : "px-3.5 py-2 text-sm",
         variant === "primary" && "bg-indigo-600 text-white hover:bg-indigo-500",
-        variant === "secondary" && "border border-slate-300 bg-white text-slate-700 hover:bg-slate-50",
+        variant === "secondary" && "border border-slate-300 bg-surface text-slate-700 hover:bg-slate-50",
         variant === "danger" && "bg-rose-600 text-white hover:bg-rose-500",
         variant === "ghost" && "text-slate-600 hover:bg-slate-100",
         className,
@@ -37,19 +37,21 @@ export function Spinner({ className = "h-5 w-5" }: { className?: string }) {
   return <span className={cx("inline-block animate-spin rounded-full border-2 border-current border-t-transparent", className)} />;
 }
 
+// Full width unless the caller sets its own width (e.g. "w-40").
+const width = (className?: string) => (/(^|\s)w-/.test(className ?? "") ? "" : "w-full");
 const fieldClass =
-  "w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm shadow-sm outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20";
+  "rounded-lg border border-slate-300 bg-surface px-3 py-2 text-sm shadow-sm outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20";
 
 export function Input(props: React.InputHTMLAttributes<HTMLInputElement>) {
-  return <input {...props} className={cx(fieldClass, props.className)} />;
+  return <input {...props} className={cx(fieldClass, width(props.className), props.className)} />;
 }
 
 export function Textarea(props: React.TextareaHTMLAttributes<HTMLTextAreaElement>) {
-  return <textarea {...props} className={cx(fieldClass, props.className)} />;
+  return <textarea {...props} className={cx(fieldClass, width(props.className), props.className)} />;
 }
 
 export function Select(props: React.SelectHTMLAttributes<HTMLSelectElement>) {
-  return <select {...props} className={cx(fieldClass, props.className)} />;
+  return <select {...props} className={cx(fieldClass, width(props.className), props.className)} />;
 }
 
 export function Field({ label, hint, children, className }: { label: string; hint?: string; children: ReactNode; className?: string }) {
@@ -63,7 +65,7 @@ export function Field({ label, hint, children, className }: { label: string; hin
 }
 
 export function Card({ children, className }: { children: ReactNode; className?: string }) {
-  return <div className={cx("rounded-xl border border-slate-200 bg-white shadow-sm", className)}>{children}</div>;
+  return <div className={cx("rounded-xl border border-slate-200 bg-surface shadow-sm", className)}>{children}</div>;
 }
 
 export function PageHeader({ title, subtitle, actions }: { title: string; subtitle?: string; actions?: ReactNode }) {
@@ -109,11 +111,11 @@ export function Modal({ open, onClose, title, children, wide }: { open: boolean;
   }, [open, onClose]);
   if (!open) return null;
   return (
-    <div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-slate-900/40 p-4 pt-[8vh]" onMouseDown={onClose}>
+    <div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-black/50 p-4 pt-[8vh]" onMouseDown={onClose}>
       <div
         role="dialog"
         aria-modal="true"
-        className={cx("w-full rounded-xl bg-white shadow-xl", wide ? "max-w-3xl" : "max-w-lg")}
+        className={cx("w-full rounded-xl bg-surface shadow-xl", wide ? "max-w-3xl" : "max-w-lg")}
         onMouseDown={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between border-b border-slate-200 px-5 py-3">
@@ -170,7 +172,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
             key={t.id}
             className={cx(
               "max-w-sm rounded-lg px-4 py-2.5 text-sm text-white shadow-lg",
-              t.tone === "success" ? "bg-slate-900" : "bg-rose-600",
+              t.tone === "success" ? "bg-ink" : "bg-rose-600",
             )}
           >
             {t.message}

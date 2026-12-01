@@ -78,7 +78,7 @@ export function BookingList({
 
   return (
     <>
-      <ul className="divide-y divide-slate-100 rounded-xl border border-slate-200 bg-white">
+      <ul className="divide-y divide-slate-100 rounded-xl border border-slate-200 bg-surface">
         {bookings.map((b) => {
           const start = new Date(b.startsAt).getTime();
           const end = new Date(b.endsAt).getTime();

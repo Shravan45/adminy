@@ -17,6 +17,7 @@ rules, see utilisation and keep an audit trail.
 | **Quick book (AI)** — *"room for 6 tomorrow at 2pm, needs video"* | Fastest path for the common case. Suggests the *smallest* room that fits so big rooms stay free for big meetings. |
 | **Clear rule errors** — e.g. *"Lunch platter must be booked at least 1 day in advance"* | Users learn the rules from the product instead of from a policy PDF; fewer support requests. |
 | **Reschedule, cancel, check-in** | Cancelling frees resources for others; check-in lets the company measure no-shows ("ghost meetings"). |
+| **Light / dark mode** — follows the OS by default, toggle in the header | Comfortable all day; implemented by re-mapping Tailwind's colour variables in one CSS block (`globals.css`), so components need no `dark:` variants. |
 | **Approval requests & notifications** | Sensitive resources (Boardroom, podcast kit) can be requested; users are told when decided or when an admin cancels. |
 
 ### For admins

@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { api, ApiClientError } from "@/lib/client";
 import { Button, Field, Input } from "@/components/ui";
+import { ThemeToggle } from "@/components/theme-toggle";
 
 const DEMO = [
   { label: "Admin", email: "admin@adminy.dev", password: "password123" },
@@ -28,14 +29,15 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-gradient-to-br from-indigo-50 to-slate-100 p-4">
+    <div className="relative flex min-h-screen items-center justify-center bg-gradient-to-br from-indigo-50 to-slate-100 p-4">
+      <ThemeToggle className="absolute right-4 top-4" />
       <div className="w-full max-w-sm">
         <div className="mb-6 text-center">
           <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-indigo-600 text-xl font-bold text-white">A</span>
           <h1 className="mt-3 text-2xl font-semibold">Adminy</h1>
           <p className="text-sm text-slate-500">Book rooms, cars, catering and more.</p>
         </div>
-        <form onSubmit={login} className="space-y-4 rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+        <form onSubmit={login} className="space-y-4 rounded-xl border border-slate-200 bg-surface p-6 shadow-sm">
           <Field label="Email">
             <Input type="email" value={email} onChange={(e) => setEmail(e.target.value)} required autoFocus />
           </Field>
@@ -47,7 +49,7 @@ export default function LoginPage() {
             Sign in
           </Button>
         </form>
-        <div className="mt-4 rounded-xl border border-dashed border-slate-300 bg-white/60 p-4 text-center text-sm">
+        <div className="mt-4 rounded-xl border border-dashed border-slate-300 bg-surface/60 p-4 text-center text-sm">
           <div className="mb-2 text-xs font-medium text-slate-500">Demo accounts</div>
           <div className="flex justify-center gap-2">
             {DEMO.map((d) => (

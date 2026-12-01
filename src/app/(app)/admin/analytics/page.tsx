@@ -188,7 +188,7 @@ function Daily({ daily }: { daily: Analytics["daily"] }) {
       {daily.map((d) => (
         <div key={d.date} className="group relative flex h-full flex-1 flex-col justify-end">
           <div className="min-h-px rounded-t bg-indigo-500/80 group-hover:bg-indigo-600" style={{ height: `${(d.bookedHours / max) * 100}%` }} />
-          <div className="pointer-events-none absolute bottom-full left-1/2 z-10 mb-1 hidden -translate-x-1/2 whitespace-nowrap rounded bg-slate-900 px-2 py-1 text-xs text-white group-hover:block">
+          <div className="pointer-events-none absolute bottom-full left-1/2 z-10 mb-1 hidden -translate-x-1/2 whitespace-nowrap rounded bg-ink px-2 py-1 text-xs text-white group-hover:block">
             {d.date}: {d.bookedHours}h
           </div>
         </div>
@@ -224,7 +224,7 @@ function Heatmap({ heatmap }: { heatmap: number[][] }) {
                   <div
                     title={`${DAY_NAMES[d]} ${h}:00 — ${Math.round(heatmap[d][h] / 60)}h booked`}
                     className="h-6 w-8 rounded"
-                    style={{ background: v ? `rgba(79, 70, 229, ${0.1 + v * 0.9})` : "#f1f5f9" }}
+                    style={{ background: v ? `rgba(79, 70, 229, ${0.1 + v * 0.9})` : "var(--color-slate-100)" }}
                   />
                 </td>
               );

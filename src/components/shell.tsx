@@ -5,6 +5,7 @@ import { useState, type ReactNode } from "react";
 import { useApp } from "./app-context";
 import { api, useApi } from "@/lib/client";
 import { cx } from "./ui";
+import { ThemeToggle } from "./theme-toggle";
 
 const userNav = [
   { href: "/", label: "Home", icon: "⌂" },
@@ -46,7 +47,7 @@ export function Shell({ children }: { children: ReactNode }) {
     <div className="flex min-h-screen">
       <aside
         className={cx(
-          "fixed inset-y-0 left-0 z-40 w-60 flex-col border-r border-slate-200 bg-white p-4 md:flex",
+          "fixed inset-y-0 left-0 z-40 w-60 flex-col border-r border-slate-200 bg-surface p-4 md:flex",
           menuOpen ? "flex" : "hidden",
         )}
       >
@@ -77,15 +78,18 @@ export function Shell({ children }: { children: ReactNode }) {
           </button>
         </div>
       </aside>
-      {menuOpen && <div className="fixed inset-0 z-30 bg-slate-900/30 md:hidden" onClick={() => setMenuOpen(false)} />}
+      {menuOpen && <div className="fixed inset-0 z-30 bg-black/40 md:hidden" onClick={() => setMenuOpen(false)} />}
 
       <div className="flex min-w-0 flex-1 flex-col md:pl-60">
-        <header className="sticky top-0 z-20 flex items-center justify-between border-b border-slate-200 bg-white/80 px-4 py-2.5 backdrop-blur md:px-8">
+        <header className="sticky top-0 z-20 flex items-center justify-between border-b border-slate-200 bg-surface/80 px-4 py-2.5 backdrop-blur md:px-8">
           <button className="rounded p-1 text-xl md:hidden" onClick={() => setMenuOpen(true)} aria-label="Menu">
             ☰
           </button>
           <span className="text-xs text-slate-400">Times shown in {settings.timezone}</span>
-          <Notifications />
+          <div className="flex items-center gap-1">
+            <ThemeToggle />
+            <Notifications />
+          </div>
         </header>
         <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-6 md:px-8">{children}</main>
       </div>
@@ -120,7 +124,7 @@ function Notifications() {
         )}
       </button>
       {open && (
-        <div className="absolute right-0 z-30 mt-2 w-80 rounded-xl border border-slate-200 bg-white p-2 shadow-lg">
+        <div className="absolute right-0 z-30 mt-2 w-80 rounded-xl border border-slate-200 bg-surface p-2 shadow-lg">
           <div className="px-2 py-1 text-xs font-semibold text-slate-500">Notifications</div>
           {!data?.length && <div className="px-2 py-4 text-sm text-slate-400">Nothing yet.</div>}
           {data?.map((n) => (

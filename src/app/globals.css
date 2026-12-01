@@ -1,15 +1,66 @@
 @import "tailwindcss";
 
+/* `dark:` utilities follow the .dark class on <html> (set by the theme script in layout.tsx). */
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme inline {
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+}
+
+@theme {
+  /* Semantic tokens used alongside the slate scale. */
+  --color-surface: #ffffff; /* cards, inputs, sidebar */
+  --color-ink: #0f172a; /* toasts, tooltips */
 }
 
 body {
   @apply bg-slate-50 text-slate-900;
 }
 
+/*
+ * Dark mode.
+ * Tailwind v4 utilities read colours from CSS variables, so instead of adding
+ * `dark:` variants to every element we re-map the palette once here:
+ * the slate scale is inverted (50 = darkest background … 900 = lightest text)
+ * and the pale status tints become deep tints with light text.
+ */
+.dark {
+  color-scheme: dark; /* native date/time pickers, checkboxes, scrollbars */
+
+  --color-surface: #131c2e;
+  --color-ink: #334155;
+
+  --color-slate-50: #0b1120;
+  --color-slate-100: #1c2638;
+  --color-slate-200: #263247;
+  --color-slate-300: #3a4860;
+  --color-slate-400: #7d8ba1;
+  --color-slate-500: #98a4b8;
+  --color-slate-600: #b6c1d1;
+  --color-slate-700: #cbd5e1;
+  --color-slate-800: #e2e8f0;
+  --color-slate-900: #f1f5f9;
+
+  --color-indigo-50: #1e1b4b;
+  --color-indigo-700: #a5b4fc;
+
+  --color-emerald-50: #052e24;
+  --color-emerald-700: #6ee7b7;
+
+  --color-amber-50: #2d1c06;
+  --color-amber-100: #3d2608;
+  --color-amber-200: #6b430c;
+  --color-amber-600: #fbbf24;
+  --color-amber-700: #fcd34d;
+  --color-amber-800: #fde68a;
+
+  --color-rose-50: #3b0a17;
+  --color-rose-200: #7f1d34;
+  --color-rose-700: #fda4af;
+}
+
 /* Diagonal hatching for closed / unavailable time in the booking grid */
 .hatch {
-  background-image: repeating-linear-gradient(135deg, #f1f5f9 0 6px, #e2e8f0 6px 7px);
+  background-image: repeating-linear-gradient(135deg, var(--color-slate-100) 0 6px, var(--color-slate-200) 6px 7px);
 }

@@ -1,0 +1,150 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DATABASE_URL_UNPOOLED")
+}
+
+enum Role {
+  ADMIN
+  USER
+}
+
+enum ResourceType {
+  ROOM
+  CAR
+  CATERING
+  EQUIPMENT
+  DESK
+  OTHER
+}
+
+/// PENDING and CONFIRMED bookings hold the slot; REJECTED and CANCELLED free it.
+enum BookingStatus {
+  PENDING
+  CONFIRMED
+  REJECTED
+  CANCELLED
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  name         String
+  passwordHash String
+  role         Role     @default(USER)
+  department   String?
+  /// Users are deactivated rather than deleted so booking history stays intact.
+  active       Boolean  @default(true)
+  createdAt    DateTime @default(now())
+
+  bookings      Booking[]      @relation("BookingOwner")
+  decisions     Booking[]      @relation("BookingDecider")
+  notifications Notification[]
+  auditEvents   AuditEvent[]
+}
+
+model Resource {
+  id          String       @id @default(cuid())
+  name        String
+  type        ResourceType
+  description String?
+  location    String?
+  /// Seats for a room/car, servings for catering, etc. Null = not applicable.
+  capacity    Int?
+  amenities   String[]     @default([])
+  active      Boolean      @default(true)
+
+  // ---- Booking constraints (all times are in the organisation timezone) ----
+  /// Minutes after local midnight the resource opens (480 = 08:00).
+  openFrom           Int      @default(480)
+  /// Minutes after local midnight the resource closes (1080 = 18:00, 1440 = midnight).
+  openUntil          Int      @default(1080)
+  /// Days of week the resource can be booked, 0 = Sunday … 6 = Saturday.
+  openDays           Int[]    @default([1, 2, 3, 4, 5])
+  minDurationMins    Int      @default(15)
+  maxDurationMins    Int      @default(240)
+  /// How far ahead a booking must be made (e.g. catering needs 24h).
+  minNoticeMins      Int      @default(0)
+  /// How far into the future bookings are allowed.
+  maxAdvanceDays     Int      @default(60)
+  /// Gap enforced between bookings (cleaning, car handover, room reset).
+  bufferMins         Int      @default(0)
+  /// How many bookings may overlap at once (1 for a room; >1 for pooled resources).
+  concurrency        Int      @default(1)
+  requiresApproval   Boolean  @default(false)
+  /// Empty = everyone may book. Otherwise only these departments (admins always may).
+  allowedDepartments String[] @default([])
+
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  bookings  Booking[]
+}
+
+model Booking {
+  id           String        @id @default(cuid())
+  resourceId   String
+  userId       String
+  title        String
+  notes        String?
+  attendees    Int?
+  startsAt     DateTime
+  endsAt       DateTime
+  status       BookingStatus @default(CONFIRMED)
+  checkedInAt  DateTime?
+  decidedById  String?
+  decidedAt    DateTime?
+  decisionNote String?
+  cancelledAt  DateTime?
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+
+  resource  Resource @relation(fields: [resourceId], references: [id])
+  user      User     @relation("BookingOwner", fields: [userId], references: [id])
+  decidedBy User?    @relation("BookingDecider", fields: [decidedById], references: [id])
+
+  @@index([resourceId, startsAt, endsAt])
+  @@index([userId, startsAt])
+  @@index([status])
+}
+
+/// Organisation-wide booking policy (single row, id = 1).
+model Settings {
+  id                       Int      @id @default(1)
+  orgName                  String   @default("Adminy")
+  timezone                 String   @default("Europe/London")
+  /// Max upcoming (pending + confirmed) bookings a user may hold at once.
+  maxActiveBookingsPerUser Int      @default(10)
+  /// Max total booked hours per user per week (Mon–Sun, org timezone).
+  maxHoursPerUserPerWeek   Int      @default(20)
+  updatedAt                DateTime @updatedAt
+}
+
+/// In-app notifications. Stands in for an email/Slack integration.
+model Notification {
+  id        String   @id @default(cuid())
+  userId    String
+  message   String
+  read      Boolean  @default(false)
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id])
+
+  @@index([userId, createdAt])
+}
+
+/// Append-only log of admin and booking actions, for accountability.
+model AuditEvent {
+  id        String   @id @default(cuid())
+  actorId   String?
+  action    String
+  entity    String
+  entityId  String
+  details   Json?
+  createdAt DateTime @default(now())
+  actor     User?    @relation(fields: [actorId], references: [id])
+
+  @@index([createdAt])
+}

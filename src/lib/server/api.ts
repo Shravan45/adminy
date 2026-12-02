@@ -1,4 +1,4 @@
-import { NextResponse } from "next/server";
+import { connection, NextResponse } from "next/server";
 import { ZodError, type ZodTypeAny, type output } from "zod";
 import { Prisma } from "@prisma/client";
 
@@ -24,6 +24,9 @@ type Handler<C> = (req: Request, ctx: C) => Promise<Response>;
 /** Wrap a route handler so thrown ApiErrors / validation errors become JSON responses. */
 export function route<C>(handler: Handler<C>): Handler<C> {
   return async (req, ctx) => {
+    // API responses depend on the session cookie: always render at request time,
+    // never prerender at build (outside the try so Next can handle it).
+    await connection();
     try {
       return await handler(req, ctx);
     } catch (err) {

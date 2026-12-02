@@ -7,9 +7,9 @@ export async function proxy(req: NextRequest) {
   const session = await verifySession(req.cookies.get(SESSION_COOKIE)?.value);
   const { pathname } = req.nextUrl;
 
-  if (pathname === "/login") {
-    return session ? NextResponse.redirect(new URL("/", req.url)) : NextResponse.next();
-  }
+  // Always let /login through: a token can be validly signed but belong to a user
+  // that no longer exists (deleted, reseeded). Bouncing it to "/" would loop.
+  if (pathname === "/login") return NextResponse.next();
   if (!session) return NextResponse.redirect(new URL("/login", req.url));
   if (pathname.startsWith("/admin") && session.role !== "ADMIN") {
     return NextResponse.redirect(new URL("/", req.url));

@@ -18,7 +18,8 @@ export default function AppLayout({ children }: LayoutProps<"/">) {
 
 async function SignedIn({ children }: { children: React.ReactNode }) {
   const user = await getCurrentUser();
-  if (!user) redirect("/login");
+  // Valid cookie but unknown/deactivated user: clear it on the way to /login.
+  if (!user) redirect("/api/auth/logout");
   const s = await getSettings();
   const settings = {
     orgName: s.orgName,

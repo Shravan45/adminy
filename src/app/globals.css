@@ -22,27 +22,28 @@ body {
  * Dark mode.
  * Tailwind v4 utilities read colours from CSS variables, so instead of adding
  * `dark:` variants to every element we re-map the palette once here:
- * the slate scale is inverted (50 = darkest background … 900 = lightest text)
+ * the slate scale is inverted to neutral greys (50 = darkest background … 900 = lightest text)
  * and the pale status tints become deep tints with light text.
  */
 .dark {
   color-scheme: dark; /* native date/time pickers, checkboxes, scrollbars */
 
-  --color-surface: #131c2e;
-  --color-ink: #334155;
+  /* Neutral greys (no blue tint); indigo is kept only as the accent colour. */
+  --color-surface: #1c1c1e;
+  --color-ink: #3a3a3c;
 
-  --color-slate-50: #0b1120;
-  --color-slate-100: #1c2638;
-  --color-slate-200: #263247;
-  --color-slate-300: #3a4860;
-  --color-slate-400: #7d8ba1;
-  --color-slate-500: #98a4b8;
-  --color-slate-600: #b6c1d1;
-  --color-slate-700: #cbd5e1;
-  --color-slate-800: #e2e8f0;
-  --color-slate-900: #f1f5f9;
+  --color-slate-50: #121212;
+  --color-slate-100: #242426;
+  --color-slate-200: #2e2e30;
+  --color-slate-300: #454547;
+  --color-slate-400: #8a8a8e;
+  --color-slate-500: #a1a1a6;
+  --color-slate-600: #bcbcc0;
+  --color-slate-700: #d4d4d8;
+  --color-slate-800: #e4e4e7;
+  --color-slate-900: #f4f4f5;
 
-  --color-indigo-50: #1e1b4b;
+  --color-indigo-50: #2a2938;
   --color-indigo-700: #a5b4fc;
 
   --color-emerald-50: #052e24;
